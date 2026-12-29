@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>七日通夜</title><meta name="claude:search" content="古い日本家屋で七晩、祖父の通夜の番をする一人称視点のホラーゲームの試作。線香とろうそくを絶やさず、家へ入ろうとする怪異を戸を閉めて防ぐ。PCとスマホで遊べる。"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="robots" content="noindex">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;height:100%;background:#050505;color:#d9d1bf;font:16px/1.8 'Yu Mincho','Hiragino Mincho ProN',serif;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0}
+#vg{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,#0000 52%,#0009 100%)}
+#dot{position:fixed;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:#fff5;pointer-events:none}#dot.on{background:#f3dfb0;box-shadow:0 0 0 5px #f3dfb033}
+#act{position:fixed;left:0;right:0;top:calc(50% + 26px);text-align:center;font-size:15px;letter-spacing:.06em;pointer-events:none;text-shadow:0 0 2px #000,0 0 5px #000,0 0 12px rgba(0,0,0,.9)}
+#say{position:fixed;left:0;right:0;bottom:12%;text-align:center;font-size:18px;text-shadow:0 1px 6px #000,0 0 2px #000;opacity:0;transition:opacity .5s;pointer-events:none}#say.on{opacity:1}#say{white-space:pre-line;z-index:5;padding:0 8%}#ask{position:fixed;left:0;right:0;bottom:5%;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;z-index:6}#ask[hidden]{display:none}#ask button,#yoru button{font:inherit;font-size:16px;padding:6px 18px;color:#eee3c8;background:#14100dd9;border:1px solid #6d5e44;cursor:pointer}#ask button:hover,#yoru button:hover:enabled,#cont:hover:enabled{background:#2a221b}#yoru{display:flex;gap:8px;margin-top:4px}#yoru button{font-size:14px;padding:4px 11px;color:#b9ae98;border-color:#453b2c}#yoru button:disabled,#cont:disabled{opacity:.5}#cont{font:inherit;font-size:17px;padding:8px 34px;color:#eee3c8;background:#1a1613;border:1px solid #6d5e44;cursor:pointer}#cont[hidden]{display:none}#memo .ks{background:#15100c;color:#15100c}#memo .sk{background:#4a3b29;color:#15100c}#memo .ato{color:#8f7f5f}
+#rm{position:fixed;left:32px;top:24px;font-size:20px;letter-spacing:.2em;text-shadow:0 1px 6px #000;opacity:0;pointer-events:none}#rm.on{animation:r 3.4s}@keyframes r{12%,65%{opacity:.85}}
+#help{position:fixed;right:20px;bottom:16px;font:13px/1.8 'Yu Gothic',sans-serif;color:#c9c1af;text-align:right;text-shadow:0 1px 3px #000;pointer-events:none}#help.off{display:none}
+#top{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:#050505c4}#top[hidden]{display:none}
+h1{margin:0;font-size:52px;font-weight:500;letter-spacing:.34em;text-indent:.34em}#top p{margin:0;color:#a79e8c}
+#go{margin-top:20px;font:inherit;font-size:18px;padding:10px 40px;color:#eee3c8;background:#1a1613;border:1px solid #6d5e44;cursor:pointer}#go:hover:enabled{background:#2a221b}#go:disabled{opacity:.5;cursor:wait}#go:focus-visible{outline:2px solid #d8b878;outline-offset:3px}
+#vg{transition:none}#blk{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none}#nuno{position:fixed;inset:-10%;background:radial-gradient(ellipse at 50% 60%,#cfc8b8,#8f897b 60%,#4d483f);opacity:0;pointer-events:none}
+#memo{position:fixed;inset:0;display:grid;place-content:center;background:#000a}#memo[hidden]{display:none}#memo div{writing-mode:vertical-rl;height:min(72cqh,560px);padding:44px 40px;background:linear-gradient(100deg,#c9bb98,#b8a880 60%,#a5946c);color:#1d1711;font:500 21px/2.15 'Yu Mincho','Hiragino Mincho ProN',serif;box-shadow:0 10px 60px #000}#memo b{font-size:26px;font-weight:600}
+#ttl{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;opacity:0;pointer-events:none;transition:opacity 1.2s}#ttl.on{opacity:1}#ttl p{margin:0;font-size:34px;letter-spacing:.3em;text-indent:.3em}#ttl small{font-size:17px;color:#a79e8c}#ttl button{pointer-events:auto;font:inherit;font-size:17px;padding:9px 34px;color:#eee3c8;background:#1a1613;border:1px solid #6d5e44;cursor:pointer}#ttl button[hidden]{display:none}#ttl button:focus-visible{outline:2px solid #d8b878;outline-offset:3px}
+html.sp,html.sp body{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+.sp #help,.sp #act{display:none}
+#tc{position:fixed;inset:0;touch-action:none}#tc[hidden]{display:none}
+#st{position:absolute;left:calc(86px + var(--sl));top:calc(100% - 92px);width:112px;height:112px;margin:-56px;border-radius:50%;border:1px solid #d9d1bf40;pointer-events:none;opacity:.55}#st.on{opacity:1}
+#nob{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#d9d1bf38;border:1px solid #d9d1bf70}#nob.h{background:#d8a85870}
+#tc button{position:absolute;font:15px/1.3 'Yu Gothic','Hiragino Sans',sans-serif;color:#eee3c8;background:#14100db8;border:1px solid #6d5e44;min-height:44px;padding:8px 14px;border-radius:6px;touch-action:none}#tc button[hidden]{display:none}#tc button:active{background:#4a3a22}
+#bE,#b2{right:calc(16px + var(--sr));bottom:calc(16px + var(--sb));font-size:17px!important;width:158px;min-height:64px!important;border-color:#d8b878!important}#b2{bottom:calc(88px + var(--sb));min-height:52px!important}
+#bC,#bF{right:calc(184px + var(--sr));bottom:calc(16px + var(--sb));width:116px;min-height:52px!important;padding:8px 4px!important}#bF{bottom:calc(78px + var(--sb))}#bS{right:calc(16px + var(--sr));top:12px;font-size:12px!important;opacity:.6}
+.sp #say{bottom:132px;font-size:17px}.sp #ask{bottom:148px}.sp body:has(#ask:not([hidden])) #say{bottom:206px}.sp #as{touch-action:pan-y;place-content:start center!important}.sp #as>div *{touch-action:pan-y}.sp #as>div{padding:14px 0 24px!important}#miru{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px;color:#d8b878}#as #miru button{margin:0;padding:4px 14px;font-size:14px;letter-spacing:.04em}#as #miru button[aria-pressed=true]{background:#d8b878;color:#17110a}.sp #ask button{min-height:44px}.sp #memo{align-content:start;padding-top:10px;box-sizing:border-box}.sp #memo div{height:min(calc(100cqh - 88px),560px);box-sizing:border-box;padding:26px 24px;font-size:17px;line-height:2}
+#yoru{flex-wrap:wrap;justify-content:center}.sp #yoru button{min-height:44px}.sp #ttl p{font-size:26px}
+@container gamen (max-height:480px){.sp #top{gap:6px}.sp h1{font-size:34px}.sp #go{margin-top:6px}.sp #top p{font-size:13px!important;margin-top:0!important}}
+@container gamen (max-width:600px){h1{font-size:36px}#tate{display:block!important}}
+#tate{display:none;color:#d8b878!important;font-size:14px}@container gamen (orientation:landscape){#tate{display:none!important}}
+@container gamen (max-height:560px){#memo{align-content:start!important;padding-top:8px!important;box-sizing:border-box}#memo div{box-sizing:border-box!important;height:calc(100cqh - 76px)!important;padding:12px 22px!important;letter-spacing:0!important;line-height:1.75!important;font-size:min(17px,calc((100cqh - 104px)/19))!important}#memo b{font-size:1.15em!important}}
+#eiga{position:fixed;inset:0;z-index:60;background:#000;cursor:none}#eiga video{width:100%;height:100%;object-fit:cover;display:block}
+#eiga p{position:absolute;left:5%;right:5%;top:50%;transform:translateY(-50%);margin:0;text-align:center;color:#f3efe6;font:400 clamp(17px,2.7cqw,38px)/1.7 "Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;letter-spacing:.1em;text-shadow:0 0 14px #000,0 0 5px #000,0 1px 2px #000;opacity:0;transition:opacity .9s;pointer-events:none}#eiga p.on{opacity:1}#eiga p.dai{font-size:clamp(24px,4.2cqw,60px);letter-spacing:.24em;text-indent:.24em}
+#eiga button{position:absolute;right:calc(18px + var(--sr));bottom:calc(14px + var(--sb));min-height:44px;padding:8px 14px;background:none;border:0;color:#fff;font:14px/1.4 sans-serif;opacity:0;transition:opacity 1s;text-shadow:0 0 4px #000}#eiga button.on{opacity:.5}
+#eiga.ake{pointer-events:none;opacity:0;transition:opacity 3.2s ease-in-out}#eiga.ake>*{display:none}
+/* ---------- タイトル画面（tools/patch_title.py が入れる） ---------- */
+#top{display:block;background:none;--hi:0;--bk:0;transition:none}
+#top>h1,#top>p,#top>#go,#top>#cont,#top>#yoru{display:none!important}
+#top::before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#000000d9 0,#0000009c 17%,#0000 36%),linear-gradient(0deg,#000000b8 0,#0000 34%),radial-gradient(ellipse at 62% 58%,#0000 45%,#000a 100%)}
+#top::after{content:'';position:absolute;inset:0;pointer-events:none;background:#000;opacity:var(--bk)}
+body:has(#top:not([hidden])) :is(#act,#help,#dot,#rm,#tc){visibility:hidden}
+#top.mada{background:#040303}
+#lg{--h:min(84cqh,1180px);position:absolute;left:calc(3.8cqw + var(--sl));top:50%;height:var(--h);aspect-ratio:1300/4300;transform:translateY(-50%);pointer-events:none}
+#lg img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#lg .ab{position:absolute;left:33%;top:26.2%;width:31.4%;height:13.9%;background:#ff9a3c;filter:blur(calc(var(--h)*.034));opacity:calc(var(--hi)*.42)}
+#lg .md{opacity:calc(.05 + var(--hi)*.95)}
+#lg .ji{opacity:calc(.46 + var(--hi)*.54)}
+#lg .ym{opacity:calc(.30 + var(--hi)*.56)}
+#mn{position:absolute;left:calc(3.8cqw + var(--sl) + min(84cqh,1180px)*.302 + 2.6cqw);bottom:max(8cqh,26px);display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-family:'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP',serif;transition:opacity .5s}
+#top.iku #mn,#top.iku #tm{opacity:0;pointer-events:none}
+#top.mada #mn button,#top.mada #tm,#top.mada #sk{display:none}
+#mn button,#as button,#kk button{font:inherit;color:#e6dcc6;background:none;border:0;cursor:pointer;text-shadow:0 0 3px #000,0 1px 10px #000,0 0 22px #000}
+#mn>button{position:relative;font-size:clamp(19px,2.5cqh,28px);letter-spacing:.24em;padding:8px 14px 8px 22px;min-height:44px;transition:color .2s,letter-spacing .35s}
+/* えらんでいる行の左に、線香の火がともる */
+#mn>button::before{content:'';position:absolute;left:4px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#ff7a2e;box-shadow:0 0 7px 2px #ff6a1ecc,0 0 20px 6px #ff5a1055;opacity:0;transition:opacity .25s}
+#mn>button:hover,#mn>button:focus-visible{color:#fff4dc;letter-spacing:.29em;outline:0}#mn>button:hover::before,#mn>button:focus-visible::before{opacity:1}
+#mn .osu{color:#fff4dc}
+#nw{margin:0 0 6px 22px!important;color:#b9ad95!important;font-size:14px;letter-spacing:.12em;text-shadow:0 0 4px #000,0 0 12px #000}
+/* 七本の線香。済んだ晩は灰になって短く、今の晩に火 */
+#sk{display:flex;align-items:flex-end;gap:10px;height:44px;margin:0 0 2px 24px}#sk[hidden]{display:none}
+#sk i{position:relative;width:4px;height:40px;border-radius:1px;background:linear-gradient(90deg,#4b5a3a,#7f8f63 45%,#3a472c)}
+#sk .z{height:7px;background:linear-gradient(#a9a294,#6b655b)}#sk .z::after{content:'';position:absolute;left:-3px;bottom:-2px;width:10px;height:3px;border-radius:50%;background:#8d867a80}
+#sk .h{height:calc(40px*var(--n,.9))}#sk .h::before{content:'';position:absolute;left:0;top:-3px;width:4px;height:5px;border-radius:2px;background:#ff8a3a;box-shadow:0 0 6px 2px #ff6a1ecc,0 0 16px 5px #ff5a1050;opacity:calc(.35 + var(--hi)*.65)}
+#ld{margin:0 0 10px 22px!important;color:#b9ad95!important;letter-spacing:.14em;font-size:15px}#top:not(.mada) #ld{display:none}
+#tm{position:absolute;right:calc(22px + var(--sr));bottom:max(14px,var(--sb));display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;font:13px/1.6 'Yu Gothic','Hiragino Sans',sans-serif;color:#9d937f;transition:opacity .5s}
+#tm button{font:inherit;color:#b5aa94;background:#0b0908b3;border:1px solid #4a4030;padding:4px 10px;min-height:32px;cursor:pointer}#tm button:hover{color:#f2e6cb;border-color:#8b7650}#tm button:focus-visible,#as button:focus-visible,#kk button:focus-visible{outline:2px solid #d8b878;outline-offset:2px}
+#tm,#bS{display:none!important}#tm{max-width:50cqw}#tm button{white-space:nowrap}#tm span[hidden]{display:none}#tm span{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+/* あそび方・確かめ */
+#as,#kk{position:absolute;inset:0;display:grid;place-content:center;background:#040302ef;z-index:2;font-family:'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP',serif;overflow:auto}#as[hidden],#kk[hidden]{display:none}
+#as>div,#kk>div{max-width:min(620px,88cqw);padding:20px 0}#as h2{margin:0 0 14px;font-size:24px;font-weight:500;letter-spacing:.3em}
+#as dl{display:grid;grid-template-columns:auto 1fr;gap:7px 26px;margin:0;font-size:16px;line-height:1.75}#as dt{color:#d8b878}#as dd{margin:0;color:#d9d1bf}
+#as p,#kk p{margin:16px 0 0!important;color:#b9ad95!important;font-size:15px;line-height:1.9}#kk p{margin:0!important;color:#e6dcc6!important;font-size:18px;text-align:center}
+#as button,#kk button{margin-top:22px;font-size:17px;letter-spacing:.14em;padding:8px 24px;min-height:44px;border:1px solid #6d5e44;background:#14100dd9}#kk .na{display:flex;gap:16px;justify-content:center}#as button:hover,#kk button:hover{background:#2a221b}
+#top #tate{display:none}
+/* 低い画面（スマホ横） */
+@container gamen (max-height:520px){#lg{--h:90cqh}#mn{left:calc(3.8cqw + var(--sl) + 90cqh*.302 + 2.4cqw);bottom:12px;gap:0}#mn>button{font-size:18px;padding-top:5px;padding-bottom:5px}#sk{height:28px}#sk i{height:24px}#sk .h{height:calc(24px*var(--n,.9))}#sk .z{height:6px}#nw{font-size:13px;margin-bottom:2px!important}#as dl{font-size:14px;gap:3px 18px}#as h2{font-size:19px;margin-bottom:6px}#as p{font-size:13px;margin-top:8px!important}#as button{margin-top:10px}}
+/* 縦長の画面: 字は上の左、えらぶ所は下 */
+@container gamen (max-aspect-ratio:4/5){#lg{--h:min(56cqh,150cqw);top:max(4cqh,var(--st));left:7cqw;transform:none}#mn{left:5cqw;bottom:calc(76px + var(--sb))}#top::before{background:linear-gradient(90deg,#000000c0 0,#0000 62%),linear-gradient(0deg,#000000e0 0,#000000a0 26%,#0000 52%)}#tm{max-width:none;left:20px;right:20px;justify-content:flex-start}#tm span{justify-content:flex-start}#top:not(.mada) #tate{display:block!important;position:absolute;left:0;right:0;bottom:calc(52px + var(--sb));text-align:center;font-size:13px!important}}
+.pc,.yb{}html:not(.sp) .yb,.sp .pc{display:none!important}/* ---------- 横向きの全画面（tools/yoko_ireru.py が入れる）。大きさの単位は body が基準の cqw・cqh ---------- */
+html{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+body{position:fixed;left:0;top:0;width:100%;height:100%;container:gamen/size}
+html.mawasu{--sl:env(safe-area-inset-top,0px);--st:env(safe-area-inset-right,0px);--sr:env(safe-area-inset-bottom,0px);--sb:env(safe-area-inset-left,0px)}
+html.mawasu body{width:var(--ih);height:var(--iw);transform-origin:0 0;transform:translateX(var(--iw)) rotate(90deg)}
+#tate{display:none!important}html:not(.hoso) .hs{display:none!important}
+.sz{margin:18px 0 0;font-size:12px;line-height:1.7;text-align:left;opacity:.8}.sz summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.sz p{margin:0 0 8px}.sz a{color:inherit}</style><link rel="preload" as="image" href="title/ji.webp">
+<script type="importmap">{"imports":{"three":"./three.js"}}</script></head>
+<body><canvas id="c" tabindex="0"></canvas><div id="vg"></div><div id="dot"></div><div id="act"></div><div id="say"></div><div id="ask" hidden></div><div id="rm"></div>
+<div id="blk"></div><div id="nuno"></div>
+<div id="help">WASD 歩く　Shift 早足　マウス 見る<br>E・クリック 触る　C 手を合わせる<br>1〜4 返事　F 懐中電灯<br>V 見え方　B 揺れ　H この説明</div>
+<div id="memo" hidden><div></div></div>
+<div id="ttl"><p id="t1"></p><small id="t2"></small><button id="t3" hidden>もう一度</button></div>
+<div id="top" class="mada"><div id="lg" role="img" aria-label="七日通夜　なのかつや"><div class="ab"></div><img class="md" src="title/mado.webp" alt=""><img class="ji" src="title/ji.webp" alt=""><img class="ym" src="title/yomi.webp" alt=""></div>
+<div id="mn"><p id="ld" role="status">支度をしている</p><button id="mCont" class="osu" hidden>続きから</button><div id="sk" role="img" hidden></div><p id="nw" hidden></p><button id="mGo">番をはじめる</button><button id="mAs">あそび方</button></div>
+<div id="tm"><span id="yo2" hidden></span><button id="mYo" aria-expanded="false">試し用　夜をえらぶ</button></div>
+<div id="as" role="dialog" aria-label="あそび方" hidden><div><h2>あそび方</h2><dl class="pc"><dt>W A S D</dt><dd>歩く（Shift で早足）</dd><dt>マウス</dt><dd>見る</dd><dt>E・クリック</dt><dd>触る、取る、戸を開け閉めする</dd><dt>C</dt><dd>手を合わせる</dd><dt>F</dt><dd>懐中電灯</dd><dt>部屋の明かり</dt><dd>壁のスイッチを押す、灯りのひもを引く</dd><dt>1～4</dt><dd>返事をえらぶ</dd></dl><dl class="yb"><dt>左側をなぞる</dt><dd>歩く（大きく倒すと早足）</dd><dt>右側をなぞる</dt><dd>見る</dd><dt>物を軽く叩く</dt><dd>触る、取る、戸を開け閉めする（右下のボタンでも）</dd><dt>となりのボタン</dt><dd>手を合わせる、懐中電灯</dd><dt>部屋の明かり</dt><dd>壁のスイッチを押す、灯りのひもを引く</dd></dl><details class="sz"><summary>使った音の素材</summary><p>襲われる時の悲鳴: <a href="https://opengameart.org/content/female-screams" target="_blank" rel="noopener">Female screams</a>（congusbongus／tcrocker68、pushkin、Archeos、thanvannispen）、<a href="https://opengameart.org/content/aargh-male-screams" target="_blank" rel="noopener">Aargh! (male screams)</a>（congusbongus／thanvannispen、JohnsonBrandEditing）、<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>、どちらも加工して使用。</p><p>電話・衝撃音・目が合う音: <a href="https://otologic.jp/" target="_blank" rel="noopener">OtoLogic</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>、加工して使用）。</p><p>怪異が家の中にいる時の曲、ドアと勝手口、物音、水、風、明かり、息、猫、車、おりんなどの音: <a href="https://taira-komori.net/" target="_blank" rel="noopener">小森平</a>（加工して使用）。</p></details><p>零時から六時まで、祖父の番をする。線香を絶やさぬこと。<br>音が出ます。イヤホンをすすめます。</p><p class="hs">iPhoneで全画面にするには、共有ボタンの「ホーム画面に追加」から開いてください。</p><button id="asT">とじる</button></div></div>
+<div id="kk" role="dialog" aria-label="はじめから" hidden><div><p>第一夜からやり直しますか。<br>今の記録は、次の朝に上書きされます。</p><div class="na"><button id="kIie">やめる</button><button id="kHai">はじめから</button></div></div></div>
+<h1>七日通夜</h1><p>零時から六時まで、祖父の番をする</p><button id="go" disabled><span id="load">支度をしている</span></button><button id="cont" hidden></button><p style="font-size:14px">音が出ます。イヤホンをすすめます</p><p style="font-size:14px;margin-top:22px">試し用　夜をえらぶ</p><div id="yoru"></div><p id="tate">スマホは横向きにしてください</p></div>
+<script>{const l=document.querySelector('#load'),t=document.querySelector('#top'),d=document.querySelector('#ld'),f=()=>{if(!t.classList.contains('mada'))return;d.textContent=l.textContent;const m=/(\d+)%/.exec(l.textContent);t.style.setProperty('--hi',m?(m[1]/100*.5).toFixed(2):0)};new MutationObserver(f).observe(l,{childList:true,characterData:true,subtree:true})}</script><script type="module" src="game.js"></script></body></html>
